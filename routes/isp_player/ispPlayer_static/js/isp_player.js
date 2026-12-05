@@ -209,9 +209,12 @@ function mostrarCanais() {
 }
 
 async function carregarEPG() {
+    const server = document.getElementById("server").value
+    const user = document.getElementById("user").value
+    const pass = document.getElementById("pass").value
     const info = document.getElementById('conteudo')
     info.innerHTML = 'carregando epg...'
-    const url = "https://drastcdn.online/xmltv.php?username=972035386663&password=264501749978";
+    const url = `${server}/xmltv.php?username=${user}&password=${pass}`
     const resposta = await fetch(url);
     const texto = await resposta.text();
 
@@ -825,7 +828,12 @@ async function Conteudo() {
     }
     await carregarCategoriaSeries()
     await carregarCategoriaFilmes()
-    epg = await carregarEPG()
+    try {
+        epg = await carregarEPG()
+    } catch (err) {
+        console.error('Erro: ', err)
+        alert(err)
+    }
     //iniciarControle(document.getElementById('player'))
     boxLogo.style.display = 'block'
     boxMenu.style.display = 'block'
