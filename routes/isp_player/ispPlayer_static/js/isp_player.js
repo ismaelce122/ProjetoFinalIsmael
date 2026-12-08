@@ -516,6 +516,7 @@ function mostrarListaSeries(nome) {
     const boxTitulo = document.createElement("div")
     const card = document.createElement("div")
     const boxBotoes = document.createElement("div")
+    card.innerHTML = ''
     video.style.display = 'none'
     boxCard.id = "container"
     card.classList.add("box_card")
@@ -661,6 +662,7 @@ function mostrarListaFilmes(nome) {
     const boxTitulo = document.createElement("div")
     const card = document.createElement("div")
     const boxBotoes = document.createElement("div")
+    card.innerHTML = ''
     video.style.display = 'none'
     boxCard.id = "container"
     card.classList.add("box_card")
